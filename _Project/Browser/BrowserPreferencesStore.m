@@ -83,6 +83,10 @@ static NSUInteger const kMaximumTextFontSize = 200;
 }
 
 - (BOOL)fullscreenVideoPlaybackEnabled {
+    // On by default: inline video does not render on tvOS, so the native player is the only way to watch.
+    if ([[self defaults] objectForKey:kEnableFullscreenVideoPlaybackDefaultsKey] == nil) {
+        return YES;
+    }
     return [[self defaults] boolForKey:kEnableFullscreenVideoPlaybackDefaultsKey];
 }
 
